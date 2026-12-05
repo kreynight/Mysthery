@@ -1,4 +1,5 @@
 import { isLowStock, isMixOnly, isPremiumOrigin, teaOffer, type TeaOffer } from "@/lib/pricing";
+import { traditionFor } from "@/lib/traditionalUses";
 // Shared logic for the public tea library and the "make your own mix" builder.
 // Safe to import from client components: no database access here.
 
@@ -90,6 +91,14 @@ export interface PublicTea {
   stock: number | null;
   /** Where the tea comes from, as a short country name, or null when the record doesn't say. */
   country: string | null;
+  /** Traditional-use tags (keys of USE_TAGS). How cultures brew it, never a health claim. */
+  uses: string[];
+  /** One line on the tradition behind the uses. */
+  tradition: string | null;
+  /** A short caution shown with traditional uses, when one applies. */
+  caution: string | null;
+  /** Shown on preview deployments only, before it is in the database. Never sold. */
+  preview?: boolean;
 }
 
 interface RawIngredient {
@@ -211,6 +220,7 @@ export function toPublicTea(ing: RawIngredient & { id: string; inventoryNo: numb
   if (isCaffeinated(ing.caffeineLevel)) tags.push("caffeinated");
   const flavorText = `${ing.name} ${ing.flavorNotes || ""}`.toLowerCase();
   const moodText = `${ing.name} ${ing.wellnessFunction || ""} ${ing.flavorNotes || ""}`.toLowerCase();
+  const trad = traditionFor(ing.inventoryNo);
   const harsh =
     /(very|intensely) bitter|bitter (citrus|earthy)|medicinal|sharp herbal/.test((ing.flavorNotes || "").toLowerCase()) ||
     /fever|parasite|kidney|urinary|cleanse|throat|blood wash|sickness/.test((ing.wellnessFunction || "").toLowerCase());
@@ -231,6 +241,9 @@ export function toPublicTea(ing: RawIngredient & { id: string; inventoryNo: numb
     stock: ing.gramsOnHand ?? null,
     mixOnly: isMixOnly(ing.gramsOnHand),
     country: countryOf(ing.culturalRoots) ?? brandCountry(ing.brand),
+    uses: trad.uses,
+    tradition: trad.line ?? null,
+    caution: trad.caution ?? null,
     offer: teaOffer({
       gramsOnHand: ing.gramsOnHand ?? null,
       rare: !!ing.rare,
@@ -256,6 +269,10 @@ const COUNTRIES: [string, RegExp][] = [
   ["Brazil", /bras[iy]l|brazil/],
   ["USA", /\busa\b|united states|seattle|hawai|florida|, wa\b/],
   ["South America", /south americ/],
+  ["South Africa", /south africa/],
+  ["Ecuador", /ecuador/],
+  ["Germany", /german/],
+  ["Central America", /mesoameric/],
 ];
 
 export function countryOf(roots: string | null | undefined): string | null {

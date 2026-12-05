@@ -8,6 +8,22 @@ import { SITE_NAME } from "@/lib/constants";
 import TeaLibrary from "@/components/TeaLibrary";
 import { formatPrice } from "@/lib/format";
 import { SHIPPING_SINGLE, TEA_PRICE } from "@/lib/pricing";
+import { toPublicTea } from "@/lib/mix";
+import { NEW_ARRIVALS } from "@/lib/newArrivals";
+
+/**
+ * Preview deployments only: show the Mountain Rose Herbs arrivals that aren't in the
+ * database yet, so the traditional-use filter can be checked. They are never sold.
+ */
+function previewArrivals(teas: PublicTea[]): PublicTea[] {
+  if (process.env.VERCEL_ENV !== "preview") return [];
+  const have = new Set(teas.map((t) => t.inventoryNo));
+  return NEW_ARRIVALS.filter((a) => !have.has(a.inventoryNo)).map((a) => ({
+    ...toPublicTea({ ...a, id: `preview-${a.inventoryNo}`, rare: false, mixFamily: null }),
+    offer: null,
+    preview: true,
+  }));
+}
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +39,7 @@ export default async function TeaLibraryPage() {
   } catch {
     teas = [];
   }
+  teas = [...teas, ...previewArrivals(teas)];
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 md:py-12">

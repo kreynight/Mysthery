@@ -5,6 +5,7 @@ import Link from "next/link";
 import TeaBuyButton from "@/components/TeaBuyButton";
 import { teaPhoto } from "@/lib/photos";
 import { FAMILIES, FAMILY_ORDER, FAMILY_TINT, type PublicTea } from "@/lib/mix";
+import { TRADITION_NOTE, USE_ORDER, USE_TAGS } from "@/lib/traditionalUses";
 
 type Sort = "type" | "price-low" | "price-high" | "name";
 type Caffeine = "any" | "none" | "some" | "high";
@@ -30,11 +31,12 @@ function caffeineMatch(t: PublicTea, c: Caffeine): boolean {
   return t.caffeineTier === "low" || t.caffeineTier === "medium";
 }
 
-/** The shelf with a few light controls: sort, country and caffeine. */
+/** The shelf with a few light controls: sort, country, caffeine and traditional use. */
 export default function TeaLibrary({ teas }: { teas: PublicTea[] }) {
   const [sort, setSort] = useState<Sort>("type");
   const [country, setCountry] = useState("all");
   const [caffeine, setCaffeine] = useState<Caffeine>("any");
+  const [use, setUse] = useState("all");
 
   const countries = useMemo(() => {
     const counts = new Map<string, number>();
@@ -42,12 +44,28 @@ export default function TeaLibrary({ teas }: { teas: PublicTea[] }) {
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [teas]);
 
+  // Only offer uses that some tea on the shelf has, general ones first, then the women's traditions.
+  const uses = useMemo(() => {
+    const present = new Set(teas.flatMap((t) => t.uses));
+    const keys = USE_ORDER.filter((k) => present.has(k));
+    return {
+      general: keys.filter((k) => !USE_TAGS[k].group),
+      women: keys.filter((k) => USE_TAGS[k].group),
+    };
+  }, [teas]);
+
   const shown = useMemo(
-    () => teas.filter((t) => (country === "all" || t.country === country) && caffeineMatch(t, caffeine)),
-    [teas, country, caffeine]
+    () =>
+      teas.filter(
+        (t) =>
+          (country === "all" || t.country === country) &&
+          caffeineMatch(t, caffeine) &&
+          (use === "all" || t.uses.includes(use))
+      ),
+    [teas, country, caffeine, use]
   );
 
-  const filtered = country !== "all" || caffeine !== "any";
+  const filtered = country !== "all" || caffeine !== "any" || use !== "all";
   const grouped = sort === "type";
 
   const groups = useMemo(() => {
@@ -80,7 +98,7 @@ export default function TeaLibrary({ teas }: { teas: PublicTea[] }) {
   return (
     <>
       <div className="sticky top-0 z-10 -mx-4 px-4 py-2.5 mb-4 md:mb-6 bg-[#eef2e6]/95 backdrop-blur-sm">
-        <div className="grid grid-cols-3 gap-2 max-w-xl">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-3xl">
           <Picker label="Sort" value={sort} onChange={(v) => setSort(v as Sort)} className={select}>
             {SORTS.map((s) => (
               <option key={s.key} value={s.key}>
@@ -103,6 +121,25 @@ export default function TeaLibrary({ teas }: { teas: PublicTea[] }) {
               </option>
             ))}
           </Picker>
+          {(uses.general.length > 0 || uses.women.length > 0) && (
+            <Picker label="Traditional use" value={use} onChange={setUse} className={select}>
+              <option value="all">Any traditional use</option>
+              {uses.general.map((k) => (
+                <option key={k} value={k}>
+                  {USE_TAGS[k].label}
+                </option>
+              ))}
+              {uses.women.length > 0 && (
+                <optgroup label="Women's traditions">
+                  {uses.women.map((k) => (
+                    <option key={k} value={k}>
+                      {USE_TAGS[k].label}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </Picker>
+          )}
         </div>
         {(filtered || !grouped) && (
           <p className="mt-2 text-[11px] text-stone-500">
@@ -112,6 +149,7 @@ export default function TeaLibrary({ teas }: { teas: PublicTea[] }) {
                 setSort("type");
                 setCountry("all");
                 setCaffeine("any");
+                setUse("all");
               }}
               className="underline underline-offset-2 hover:text-[#2b3a28]"
             >
@@ -122,7 +160,7 @@ export default function TeaLibrary({ teas }: { teas: PublicTea[] }) {
       </div>
 
       {shown.length === 0 ? (
-        <p className="text-sm text-stone-500 text-center py-12">No teas match that. Try another country or caffeine level.</p>
+        <p className="text-sm text-stone-500 text-center py-12">No teas match that. Try another country, caffeine level or use.</p>
       ) : grouped ? (
         <>
           {!filtered && (
@@ -160,6 +198,10 @@ export default function TeaLibrary({ teas }: { teas: PublicTea[] }) {
         </>
       ) : (
         <TeaGrid teas={flat} />
+      )}
+
+      {uses.general.length + uses.women.length > 0 && (
+        <p className="mt-10 md:mt-14 max-w-2xl text-[11px] leading-relaxed text-stone-500">{TRADITION_NOTE}</p>
       )}
     </>
   );
@@ -214,10 +256,19 @@ function TeaCard({ tea }: { tea: PublicTea }) {
         </p>
         <p className="mt-1.5 flex flex-wrap gap-1">
           {tea.country && <Badge tone="outline">{tea.country}</Badge>}
-          {!offer && tea.mixOnly && <Badge tone="warm">Mix only</Badge>}
-          {!offer && !tea.mixOnly && <Badge tone="muted">Sold out</Badge>}
+          {tea.preview && <Badge tone="warm">Arriving soon · preview only</Badge>}
+          {!offer && !tea.preview && tea.mixOnly && <Badge tone="warm">Mix only</Badge>}
+          {!offer && !tea.preview && !tea.mixOnly && <Badge tone="muted">Sold out</Badge>}
           {offer?.rare && <Badge tone="warm">Rare</Badge>}
         </p>
+        {tea.uses.length > 0 && (
+          <p className="mt-2 text-xs text-[#3d4a3a]">
+            <span className="text-stone-500">Traditionally: </span>
+            {tea.uses.map((k) => USE_TAGS[k]?.short || USE_TAGS[k]?.label).filter(Boolean).join(" · ")}
+          </p>
+        )}
+        {tea.tradition && <p className="mt-1 text-xs text-stone-500 leading-relaxed">{tea.tradition}</p>}
+        {tea.caution && <p className="mt-1 text-[11px] text-[#7a5a3c] leading-relaxed">{tea.caution}</p>}
         {!offer && tea.mixOnly && (
           <p className="text-xs text-[#5b4532] mt-1.5">
             Last few grams. Available only in a Mysthérie mix.{" "}
