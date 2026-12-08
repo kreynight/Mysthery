@@ -161,8 +161,7 @@ export default function ShopGrid({ teas, top }: { teas: ShopTea[]; top?: ReactNo
       <div className="flex flex-wrap items-end justify-between gap-3 mb-2">
         <div>
           <p className="text-[11px] tracking-[0.3em] uppercase text-[#7a5a3c] mb-1">
-            <span className="inline-grid place-items-center w-5 h-5 mr-1.5 rounded-full bg-[#7a5a3c] text-[#fbf6ef] text-[10px] tracking-normal align-[1px]">2</span>
-            Individual teas
+            Option 2 · Individual teas
           </p>
           <h2 className="font-display text-3xl md:text-5xl text-[#2b3a28]">
             {origin ? `Teas from ${LABEL[origin] || origin}` : "Shop individual teas"}

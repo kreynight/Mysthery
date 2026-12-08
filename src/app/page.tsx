@@ -188,8 +188,7 @@ export default async function Home() {
         <div className="max-w-6xl mx-auto px-5 py-12 md:py-16">
           <div className="text-center mb-7">
             <p className="text-[11px] tracking-[0.3em] uppercase text-[#7a5a3c] mb-1">
-              <span className="inline-grid place-items-center w-5 h-5 mr-1.5 rounded-full bg-[#7a5a3c] text-[#fbf6ef] text-[10px] tracking-normal align-[1px]">1</span>
-              Mystery blend
+              Option 1 · Mystery blend
             </p>
             <h2 className="font-display text-3xl md:text-5xl text-[#2b3a28]">The blend machine</h2>
             <p className="text-sm md:text-base text-stone-700 mt-2 max-w-lg mx-auto">
