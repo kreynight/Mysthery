@@ -14,6 +14,10 @@ export const PHOTOS = {
   library: pexels(28513379),
   // Tea bushes on Yunnan hillsides, for the "Shop by origin" slide.
   origins: pexels(39218218, 1800),
+  // pexels.com/photo/dried-leaves-in-a-glass-8329983/ (rare finds slide)
+  rare: pexels(8329983, 1800),
+  // pexels.com/photo/close-up-of-dry-tea-16586224/ (Tea Library slide)
+  notes: pexels(16586224, 1800),
 };
 
 export const PLANT_PHOTOS = {

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Flag from "@/components/shop/Flag";
 import { FAMILIES, type PublicTea } from "@/lib/mix";
 import { formatPrice } from "@/lib/format";
@@ -122,10 +122,27 @@ function SingleCard({ tea, priority }: { tea: ShopTea; priority: boolean }) {
   );
 }
 
-export default function ShopGrid({ teas }: { teas: ShopTea[] }) {
+/** Jumps to the tea grid with a filter set, e.g. from a hero slide. */
+export function showShop(filter: "rare" | null) {
+  window.dispatchEvent(new CustomEvent("mystherie:shop-filter", { detail: filter }));
+}
+
+const RARE = "__rare";
+
+export default function ShopGrid({ teas, top }: { teas: ShopTea[]; top?: ReactNode }) {
   const { origin } = useCart();
   const [family, setFamily] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    const on = (e: Event) => {
+      const f = (e as CustomEvent<string | null>).detail;
+      setFamily(f === "rare" ? RARE : null);
+      setShowAll(false);
+    };
+    window.addEventListener("mystherie:shop-filter", on);
+    return () => window.removeEventListener("mystherie:shop-filter", on);
+  }, []);
 
   const families = useMemo(() => {
     const seen = new Map<string, number>();
@@ -133,16 +150,22 @@ export default function ShopGrid({ teas }: { teas: ShopTea[] }) {
     return [...seen.entries()].filter(([f]) => FAMILIES[f] && f !== "unverified").sort((a, b) => b[1] - a[1]);
   }, [teas, origin]);
 
-  const list = teas.filter((t) => (!origin || t.country === origin) && (!family || t.family === family));
+  const hasRare = teas.some((t) => t.offer?.rare && (!origin || t.country === origin));
+  const list = teas.filter(
+    (t) => (!origin || t.country === origin) && (!family || (family === RARE ? !!t.offer?.rare : t.family === family))
+  );
   const shown = showAll ? list : list.slice(0, FIRST);
 
   return (
     <section id="shop" className="max-w-6xl mx-auto px-5 pt-12 md:pt-20 scroll-mt-20">
-      <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 mb-2">
         <div>
-          <p className="text-[11px] tracking-[0.3em] uppercase text-[#7a5a3c] mb-1">Single pouches</p>
-          <h2 className="font-display text-3xl md:text-4xl text-[#2b3a28]">
-            {origin ? `Teas from ${LABEL[origin] || origin}` : "Shop every tea"}
+          <p className="text-[11px] tracking-[0.3em] uppercase text-[#7a5a3c] mb-1">
+            <span className="inline-grid place-items-center w-5 h-5 mr-1.5 rounded-full bg-[#7a5a3c] text-[#fbf6ef] text-[10px] tracking-normal align-[1px]">2</span>
+            Individual teas
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl text-[#2b3a28]">
+            {origin ? `Teas from ${LABEL[origin] || origin}` : "Shop individual teas"}
           </h2>
         </div>
         {origin && (
@@ -151,9 +174,17 @@ export default function ShopGrid({ teas }: { teas: ShopTea[] }) {
           </button>
         )}
       </div>
+      <p className="text-sm text-stone-600 max-w-xl mb-6">
+        Know what you like? Every tea on our shelf, by the pouch. Tap <span className="font-semibold text-[#2b3a28]">+ Add</span> to put
+        one in your cart. Filter by where it grows or by style. Teas marked Mix only are down to their last few grams and go into a
+        mystery blend instead.
+      </p>
 
+      {top}
+
+      <p className="text-[11px] tracking-[0.25em] uppercase text-[#7a5a3c] mb-2">Style</p>
       <div className="-mx-5 px-5 flex gap-2 overflow-x-auto pb-4 [scrollbar-width:none]">
-        {[{ key: null as string | null, label: "All" }, ...families.map(([f]) => ({ key: f, label: FAMILIES[f].label }))].map((c) => (
+        {[{ key: null as string | null, label: "All" }, ...(hasRare ? [{ key: RARE, label: "Rare finds" }] : []), ...families.map(([f]) => ({ key: f, label: FAMILIES[f].label }))].map((c) => (
           <button
             key={c.key || "all"}
             type="button"

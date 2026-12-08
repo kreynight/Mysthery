@@ -211,3 +211,21 @@ body > :not(.fixed):not(.sticky) {
 @media (prefers-reduced-motion: reduce) {
   .reel-strip, .reel-land, .reveal { animation: none; }
 }
+
+/* Hero slideshow: the active dot fills while the slide waits to move on. */
+@keyframes hero-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.hero-progress { animation: hero-progress linear forwards; }
+
+/* Gentle nudge on the "scroll down" cues. */
+@keyframes nudge-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+.nudge-down { animation: nudge-down 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nudge-down { animation: none; }
+  .hero-progress { animation: none; width: 100%; }
+}
