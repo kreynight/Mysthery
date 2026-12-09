@@ -14,6 +14,7 @@ export interface BlogPostMeta {
   author: string;
   tags: string[];
   image: string | null;
+  imageAlt: string;
   keywords: string[];
   draft: boolean;
 }
@@ -60,6 +61,7 @@ export function getPostMeta(slug: string): BlogPostMeta | null {
     author: data.author || "Mystherie",
     tags: data.tags || [],
     image: data.image || null,
+    imageAlt: data.imageAlt || "",
     keywords: data.keywords || [],
     draft: data.draft === true,
   };
@@ -83,6 +85,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     author: data.author || "Mystherie",
     tags: data.tags || [],
     image: data.image || null,
+    imageAlt: data.imageAlt || "",
     keywords: data.keywords || [],
     draft: data.draft === true,
     contentHtml,

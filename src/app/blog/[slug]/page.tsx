@@ -32,6 +32,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       tags: post.tags,
       url: `${SITE_URL}/blog/${post.slug}`,
       siteName: SITE_NAME,
+      ...(post.image ? { images: [{ url: post.image, alt: post.imageAlt || post.title }] } : {}),
+    },
+    twitter: {
+      card: post.image ? "summary_large_image" : "summary",
+      title: post.title,
+      description: post.description,
+      ...(post.image ? { images: [post.image] } : {}),
     },
   };
 }
@@ -71,6 +78,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       "@type": "WebPage",
       "@id": `${SITE_URL}/blog/${post.slug}`,
     },
+    ...(post.image ? { image: [post.image] } : {}),
     keywords: post.keywords.join(", "),
     wordCount: post.contentHtml.replace(/<[^>]+>/g, "").split(/\s+/).length,
   };
@@ -157,6 +165,16 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           )}
         </header>
+
+        {post.image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={post.image}
+            alt={post.imageAlt}
+            className="w-full aspect-[16/9] object-cover rounded-2xl mb-10"
+            loading="eager"
+          />
+        )}
 
         {/* Content */}
         <div
