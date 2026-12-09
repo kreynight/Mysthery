@@ -35,8 +35,8 @@ const SLIDES: Slide[] = [
     filter: null,
   },
   {
-    image: PHOTOS.mix,
-    alt: "Loose herbal teas on wooden spoons",
+    image: PHOTOS.women,
+    alt: "A woman preparing herbal tea with dried flowers, herbs and glass teapots",
     eyebrow: "Women's health & wellness",
     title: "Teas women have trusted for generations.",
     body: "Raspberry leaf, fennel, sage, goji and more, brewed across cultures for the cycle, after birth, menopause and everyday care.",
