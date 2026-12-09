@@ -1,7 +1,7 @@
 ---
 title: "Herbal Teas for Women's Health and Wellness: A Guide to Traditional Herbs"
 description: "Raspberry leaf, holy basil, sage, fennel, rose hips and more: how cultures around the world have brewed herbal teas for women's health, plus safety notes for pregnancy."
-date: "2026-12-09"
+date: "2026-12-08"
 author: "Mystherie"
 tags: ["women's health", "herbal tea", "wellness", "traditional use"]
 image: "https://images.pexels.com/photos/7373480/pexels-photo-7373480.jpeg?auto=compress&cs=tinysrgb&w=1400"

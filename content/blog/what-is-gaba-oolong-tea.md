@@ -1,7 +1,7 @@
 ---
 title: "What Is GABA Oolong Tea? How It's Made, How It Tastes and How to Brew It"
 description: "GABA oolong is a Taiwanese tea made with an oxygen-free step invented in Japan in the 1980s. Learn how it's made, what it tastes like, what the research says and how to brew it."
-date: "2026-12-09"
+date: "2026-06-01"
 author: "Mystherie"
 tags: ["gaba tea", "oolong", "taiwan", "education"]
 image: "https://images.pexels.com/photos/229493/pexels-photo-229493.jpeg?auto=compress&cs=tinysrgb&w=1400"

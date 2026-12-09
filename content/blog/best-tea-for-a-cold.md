@@ -1,7 +1,7 @@
 ---
 title: "Best Tea for a Cold and Sore Throat: 8 Traditional Herbal Teas from Around the World"
 description: "Sage, rose hips, tulsi, ginger chai, lemongrass and more: the teas cultures around the world brew in cold season, how to make them, and when to see a doctor instead."
-date: "2026-12-09"
+date: "2026-10-22"
 author: "Mystherie"
 tags: ["cold season", "herbal tea", "wellness", "sore throat", "traditional use"]
 image: "https://images.pexels.com/photos/28513379/pexels-photo-28513379.jpeg?auto=compress&cs=tinysrgb&w=1400"

@@ -1,7 +1,7 @@
 ---
 title: "What Is Pu-erh Tea? A Beginner's Guide to Raw and Ripe Pu-erh"
 description: "Pu-erh (pu'er) is an aged tea from Yunnan, China. Learn the difference between raw (sheng) and ripe (shou) pu-erh, how to read a cake's recipe number, how it tastes and how to brew it."
-date: "2026-12-09"
+date: "2026-04-15"
 author: "Mystherie"
 tags: ["pu-erh", "aged tea", "chinese tea", "education"]
 image: "https://images.pexels.com/photos/8329983/pexels-photo-8329983.jpeg?auto=compress&cs=tinysrgb&w=1400"

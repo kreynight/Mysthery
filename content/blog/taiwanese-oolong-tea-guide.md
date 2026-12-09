@@ -1,7 +1,7 @@
 ---
 title: "Taiwanese Oolong Tea Guide: Dong Ding, Jin Xuan Milk Oolong, Aged Oolong and GABA"
 description: "A beginner's guide to Taiwan oolong tea: how it's made, the main styles from high mountain to roasted Dong Ding, creamy Jin Xuan, aged oolong and GABA, and how to brew each one."
-date: "2026-12-09"
+date: "2026-09-04"
 author: "Mystherie"
 tags: ["oolong", "taiwan", "education", "brewing"]
 image: "https://images.pexels.com/photos/6351882/pexels-photo-6351882.jpeg?auto=compress&cs=tinysrgb&w=1400"
@@ -12,7 +12,7 @@ draft: false
 
 Taiwan is a small island with an outsized place in the tea world. Its oolongs are some of the most loved teas anywhere: rolled into tight green or amber pearls that unfurl in the pot, with flavors that run from orchid and fresh cream to honey, toast and dried plum. If you've only had oolong from a restaurant teapot, Taiwanese oolong is a revelation.
 
-This guide covers what makes Taiwan oolong special, the main styles you'll meet, and how to brew the four Taiwanese oolongs that just landed on our shelf.
+This guide covers what makes Taiwan oolong special, the main styles you'll meet, and how to brew the four Taiwanese oolongs on our shelf.
 
 ## What is oolong tea?
 

@@ -1,7 +1,7 @@
 ---
 title: "Burdock Root Tea and the \"Blood Cleansing\" Tradition: What It Means and How to Brew It"
 description: "Why so many cultures call burdock, cerasee and bitter herbs \"blood cleansers\", what that tradition really meant, what science says about detox teas, and how to brew burdock root tea safely."
-date: "2026-12-09"
+date: "2026-07-18"
 author: "Mystherie"
 tags: ["burdock root", "blood cleansing", "herbal tea", "traditional use", "wellness"]
 image: "https://images.pexels.com/photos/28448494/pexels-photo-28448494.jpeg?auto=compress&cs=tinysrgb&w=1400"
