@@ -7,7 +7,7 @@ tags: ["cold season", "herbal tea", "wellness", "sore throat", "traditional use"
 image: "https://images.pexels.com/photos/28513379/pexels-photo-28513379.jpeg?auto=compress&cs=tinysrgb&w=1400"
 imageAlt: "Assorted dried herbal teas and spices on wooden spoons"
 keywords: ["best tea for a cold", "tea for sore throat", "herbal tea for cold and flu", "cold season tea", "sage tea sore throat", "tulsi tea for cold", "what tea is good for a cold"]
-draft: true
+draft: false
 ---
 
 Every culture has its cold-season cup. A German grandmother reaches for sage. A Swedish kitchen warms rose hips. An Indian mother simmers tulsi, ginger and black pepper into *kadha*. In West Africa and the Caribbean, someone is steeping lemongrass with a squeeze of citrus. None of these is a cure for the common cold, and no tea is. But a hot, steaming cup does real things: it keeps you drinking fluids, the steam feels good on a stuffy nose, and warm liquid soothes a scratchy throat.

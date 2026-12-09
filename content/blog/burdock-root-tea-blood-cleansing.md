@@ -7,7 +7,7 @@ tags: ["burdock root", "blood cleansing", "herbal tea", "traditional use", "well
 image: "https://images.pexels.com/photos/28448494/pexels-photo-28448494.jpeg?auto=compress&cs=tinysrgb&w=1400"
 imageAlt: "A variety of loose tea blends on wooden spoons"
 keywords: ["burdock root tea", "burdock root tea benefits", "blood cleansing tea", "blood purifier tea", "gobo tea", "herbs for blood cleansing", "spring tonic tea"]
-draft: true
+draft: false
 ---
 
 Ask a grandmother in almost any part of the world about "cleaning the blood" and she will know exactly what you mean. In Japan, it might be a cup of roasted burdock root. In Jamaica, a bitter brew of cerasee. In Mexico, a *té para la sangre* from the market herb stall. In Italy, a glass of amaro after dinner. In 19th-century America, a spring bottle of sarsaparilla and burdock.

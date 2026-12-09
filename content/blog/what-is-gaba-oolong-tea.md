@@ -7,7 +7,7 @@ tags: ["gaba tea", "oolong", "taiwan", "education"]
 image: "https://images.pexels.com/photos/229493/pexels-photo-229493.jpeg?auto=compress&cs=tinysrgb&w=1400"
 imageAlt: "Oolong tea in a gaiwan on a gongfu tea tray"
 keywords: ["gaba tea", "gaba oolong", "what is gaba tea", "gaba oolong tea benefits", "how to brew gaba tea", "taiwanese gaba oolong", "jia ye long cha"]
-draft: true
+draft: false
 ---
 
 GABA oolong is one of the most unusual teas you can drink. It looks like a classic rolled Taiwanese oolong, but it goes through an extra step that almost no other tea does: before it's finished, the fresh leaf is sealed away from oxygen for hours. That step changes the leaf's chemistry and gives the tea its name, and a flavor that's sweet, fruity and a little tangy, unlike any other oolong.

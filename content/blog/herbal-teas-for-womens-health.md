@@ -7,7 +7,7 @@ tags: ["women's health", "herbal tea", "wellness", "traditional use"]
 image: "https://images.pexels.com/photos/7373480/pexels-photo-7373480.jpeg?auto=compress&cs=tinysrgb&w=1400"
 imageAlt: "A cluster of dried flowers in a clear glass jar"
 keywords: ["tea for women's health", "herbal tea for women", "raspberry leaf tea benefits", "tea for period cramps", "tea for menopause", "holy basil tea", "women's wellness tea"]
-draft: true
+draft: false
 ---
 
 Long before wellness aisles existed, women in every corner of the world kept a shelf of herbs for themselves. A tin of raspberry leaf in an English farmhouse. Tulsi growing by the door in an Indian courtyard. Sage in a German kitchen, fennel in a Persian one. These plants were brewed for the cycle, for the months after a baby, for the change of life, and simply for a quiet daily cup.

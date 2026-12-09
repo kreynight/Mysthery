@@ -7,7 +7,7 @@ tags: ["pu-erh", "aged tea", "chinese tea", "education"]
 image: "https://images.pexels.com/photos/8329983/pexels-photo-8329983.jpeg?auto=compress&cs=tinysrgb&w=1400"
 imageAlt: "Dried tea leaves in a clear glass"
 keywords: ["what is pu erh tea", "pu erh tea", "puer tea", "raw vs ripe pu erh", "sheng vs shou", "how to brew pu erh tea", "pu erh tea taste", "menghai 7542"]
-draft: true
+draft: false
 ---
 
 Pu-erh is the tea that gets better with age. Pressed into dense cakes and stored for years, sometimes decades, it changes slowly in the way a fine wine or cheese does. A young pu-erh can be bright, bitter and lively; an old one turns smooth, woody and sweet. And a ripe pu-erh, made with a special fast-aging step, pours dark as coffee with an earthy, comforting depth.
