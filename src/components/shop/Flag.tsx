@@ -103,6 +103,23 @@ function France() {
   );
 }
 
+function Taiwan() {
+  const rays = Array.from({ length: 24 }, (_, i) => {
+    const a = ((i * 15 - 90) * Math.PI) / 180;
+    const r = i % 2 ? 5.2 : 9;
+    return `${(16 + r * Math.cos(a)).toFixed(2)},${(16 + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+  return (
+    <>
+      <rect width="60" height="60" fill={C.red} />
+      <rect width="32" height="32" fill={C.blue} />
+      <polygon points={rays} fill={C.white} />
+      <circle cx="16" cy="16" r="5" fill={C.blue} />
+      <circle cx="16" cy="16" r="4.1" fill={C.white} />
+    </>
+  );
+}
+
 function World() {
   return (
     <>
@@ -114,7 +131,7 @@ function World() {
   );
 }
 
-const FLAGS: Record<string, () => React.ReactElement> = { Haiti, China, Japan, UK, USA, India, France };
+const FLAGS: Record<string, () => React.ReactElement> = { Haiti, China, Japan, Taiwan, UK, USA, India, France };
 
 export const FLAG_COUNTRIES = Object.keys(FLAGS);
 

@@ -125,6 +125,15 @@ const BY_INVENTORY: Record<number, number> = {
   74: 31986686,
   75: 35042576,
   76: 37463188,
+  // Tea From Taiwan order, Dec 2026.
+  // pexels.com/photo/229493/ (oolong in a gaiwan, gongfu tray) for GABA oolong
+  77: 229493,
+  // pexels.com/photo/6351882/ (rolled oolong around a teapot) for Dong Ding
+  78: 6351882,
+  // pexels.com/photo/5190542/ (dark rolled oolong beside a teapot) for aged oolong
+  79: 5190542,
+  // pexels.com/photo/6351839/ (green rolled oolong and a cup) for Jin Xuan milk oolong
+  80: 6351839,
 };
 
 // Haitian bush teas with a photo of their own plant.

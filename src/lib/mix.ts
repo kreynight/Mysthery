@@ -243,6 +243,7 @@ export function toPublicTea(ing: RawIngredient & { id: string; inventoryNo: numb
 const COUNTRIES: [string, RegExp][] = [
   ["Haiti", /haiti/],
   ["Japan", /japan|kyoto|uji/],
+  ["Taiwan", /taiwan|alishan|nantou|dong ding/],
   ["China", /china|chinese|yunnan|guangdong/],
   ["India", /india|assam|darjeeling/],
   ["UK", /united kingdom|\bbritish\b|london|england/],
