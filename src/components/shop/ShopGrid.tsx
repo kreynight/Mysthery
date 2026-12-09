@@ -7,6 +7,8 @@ import { FAMILIES, type PublicTea } from "@/lib/mix";
 import { formatPrice } from "@/lib/format";
 import { addTea, setOrigin, useCart } from "@/lib/cart";
 import type { TeaPhoto } from "@/lib/photos";
+import UseFilter, { readUseFromSearch, writeUseToUrl } from "@/components/shop/UseFilter";
+import { TRADITION_NOTE, groupValue, isUseValue, matchesUse, labelForUse, labelsForUses } from "@/lib/traditionalUses";
 
 export type ShopTea = PublicTea & { photo: TeaPhoto };
 
@@ -71,8 +73,23 @@ function MixOnlyCard({ tea, priority }: { tea: ShopTea; priority: boolean }) {
           {[tea.category, tea.note].filter(Boolean).join(" · ") || FAMILIES[tea.family]?.label}
         </p>
         <p className="text-[12px] leading-snug text-[#5b4532] mt-1">{MIX_ONLY_NOTE}</p>
+        <Uses tea={tea} />
       </div>
     </article>
+  );
+}
+
+/** "Traditionally: ..." and any caution, under a card's name. */
+function Uses({ tea }: { tea: ShopTea }) {
+  if (tea.uses.length === 0) return null;
+  return (
+    <>
+      <p className="text-[11.5px] leading-snug text-[#3d4a3a] mt-1 line-clamp-2">
+        <span className="text-stone-500">Traditionally: </span>
+        {labelsForUses(tea.uses).join(" · ")}
+      </p>
+      {tea.caution && <p className="text-[10.5px] leading-snug text-[#7a5a3c] mt-0.5">{tea.caution}</p>}
+    </>
   );
 }
 
@@ -117,13 +134,14 @@ function SingleCard({ tea, priority }: { tea: ShopTea; priority: boolean }) {
         <p className="text-sm text-[#5b4532] font-semibold mt-1">
           {price(offer.price)} <span className="text-[11px] font-normal text-stone-500">· {offer.tasting ? `${offer.grams} g` : "1 oz"}</span>
         </p>
+        <Uses tea={tea} />
       </div>
     </article>
   );
 }
 
-/** Jumps to the tea grid with a filter set, e.g. from a hero slide. */
-export function showShop(filter: "rare" | null) {
+/** Jumps to the tea grid with a filter set, e.g. from a hero slide: "rare", or a use like "use:g:women". */
+export function showShop(filter: string | null) {
   window.dispatchEvent(new CustomEvent("mystherie:shop-filter", { detail: filter }));
 }
 
@@ -133,11 +151,38 @@ export default function ShopGrid({ teas, top }: { teas: ShopTea[]; top?: ReactNo
   const { origin } = useCart();
   const [family, setFamily] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [use, setUseState] = useState<string | null>(null);
+
+  const setUse = (v: string | null) => {
+    setUseState(v);
+    setShowAll(false);
+    writeUseToUrl(v);
+  };
+
+  // A link like /?use=women#shop opens the shelf already filtered.
+  useEffect(() => {
+    const v = readUseFromSearch(window.location.search);
+    if (!v) return;
+    const t = window.setTimeout(() => {
+      setUseState(v);
+      document.getElementById("shop")?.scrollIntoView({ block: "start" });
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const on = (e: Event) => {
       const f = (e as CustomEvent<string | null>).detail;
-      setFamily(f === "rare" ? RARE : null);
+      if (f && f.startsWith("use:")) {
+        const v = f.slice(4);
+        setFamily(null);
+        setUseState(isUseValue(v) ? v : null);
+        writeUseToUrl(isUseValue(v) ? v : null);
+      } else {
+        setFamily(f === "rare" ? RARE : null);
+        setUseState(null);
+        writeUseToUrl(null);
+      }
       setShowAll(false);
     };
     window.addEventListener("mystherie:shop-filter", on);
@@ -151,9 +196,12 @@ export default function ShopGrid({ teas, top }: { teas: ShopTea[]; top?: ReactNo
   }, [teas, origin]);
 
   const hasRare = teas.some((t) => t.offer?.rare && (!origin || t.country === origin));
-  const list = teas.filter(
+  const styled = teas.filter(
     (t) => (!origin || t.country === origin) && (!family || (family === RARE ? !!t.offer?.rare : t.family === family))
   );
+  const list = styled.filter((t) => matchesUse(t.uses, use));
+  const womenCount = teas.filter((t) => matchesUse(t.uses, groupValue("women"))).length;
+  const anyFilter = !!origin || !!family || !!use;
   const shown = showAll ? list : list.slice(0, FIRST);
 
   return (
@@ -164,7 +212,7 @@ export default function ShopGrid({ teas, top }: { teas: ShopTea[]; top?: ReactNo
             Option 2 · Individual teas
           </p>
           <h2 className="font-display text-3xl md:text-5xl text-[#2b3a28]">
-            {origin ? `Teas from ${LABEL[origin] || origin}` : "Shop individual teas"}
+            {origin ? `Teas from ${LABEL[origin] || origin}` : use ? labelForUse(use) : "Shop individual teas"}
           </h2>
         </div>
         {origin && (
@@ -175,11 +223,38 @@ export default function ShopGrid({ teas, top }: { teas: ShopTea[]; top?: ReactNo
       </div>
       <p className="text-sm text-stone-600 max-w-xl mb-6">
         Know what you like? Every tea on our shelf, by the pouch. Tap <span className="font-semibold text-[#2b3a28]">+ Add</span> to put
-        one in your cart. Filter by where it grows or by style. Teas marked Mix only are down to their last few grams and go into a
-        mystery blend instead.
+        one in your cart. Filter by where it grows, by style or by traditional wellness use. Teas marked Mix only are down to their
+        last few grams and go into a mystery blend instead.
       </p>
 
+      {womenCount > 0 && (
+        <div className="mb-7 rounded-3xl bg-[#f3e6e4] ring-1 ring-[#9a5b54]/20 px-5 py-5 md:px-7 md:py-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div className="flex-1">
+            <p className="text-[11px] tracking-[0.3em] uppercase text-[#9a5b54] mb-1">Spotlight</p>
+            <h3 className="font-display text-2xl md:text-3xl text-[#4a2a26] leading-tight">Women&apos;s health &amp; wellness</h3>
+            <p className="text-sm text-[#5e3f3a] mt-1.5 max-w-xl leading-relaxed">
+              Raspberry leaf, fennel, sage, goji and more: teas women across Europe, Asia, the Mediterranean and the Americas have
+              brewed for the cycle, the weeks after birth, menopause and everyday care.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setFamily(null);
+              setUse(groupValue("women"));
+              document.getElementById("shop-filters")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="shrink-0 self-start md:self-auto rounded-full bg-[#6f3b35] text-[#fbf3f1] px-6 py-3 text-xs tracking-[0.18em] uppercase font-semibold hover:bg-[#5a2f2a] transition-colors"
+          >
+            Shop women&apos;s wellness · {womenCount}
+          </button>
+        </div>
+      )}
+
       {top}
+
+      <div id="shop-filters" className="scroll-mt-20" />
+      <UseFilter teas={teas.filter((t) => !origin || t.country === origin)} value={use} onChange={setUse} />
 
       <p className="text-[11px] tracking-[0.25em] uppercase text-[#7a5a3c] mb-2">Style</p>
       <div className="-mx-5 px-5 flex gap-2 overflow-x-auto pb-4 [scrollbar-width:none]">
@@ -201,8 +276,38 @@ export default function ShopGrid({ teas, top }: { teas: ShopTea[]; top?: ReactNo
         ))}
       </div>
 
+      {anyFilter && list.length > 0 && (
+        <p className="text-[12px] text-stone-500 -mt-1 mb-4">
+          {list.length} {list.length === 1 ? "tea" : "teas"} match.{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setOrigin(null);
+              setFamily(null);
+              setUse(null);
+            }}
+            className="underline underline-offset-2 hover:text-[#2b3a28]"
+          >
+            Clear filters
+          </button>
+        </p>
+      )}
+
       {list.length === 0 ? (
-        <p className="text-sm text-stone-500 py-12 text-center">Nothing from here in this style right now.</p>
+        <div className="py-12 text-center">
+          <p className="text-sm text-stone-500">No teas match all of these filters right now.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setOrigin(null);
+              setFamily(null);
+              setUse(null);
+            }}
+            className="mt-2 text-sm text-[#2b3a28] underline underline-offset-2"
+          >
+            Clear filters
+          </button>
+        </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-7 md:gap-x-5 md:gap-y-10">
           {shown.map((t, n) => (
@@ -222,6 +327,8 @@ export default function ShopGrid({ teas, top }: { teas: ShopTea[]; top?: ReactNo
           </button>
         </div>
       )}
+
+      <p className="mt-10 max-w-3xl text-[11px] leading-relaxed text-stone-500">{TRADITION_NOTE}</p>
     </section>
   );
 }

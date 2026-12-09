@@ -15,8 +15,8 @@ export interface Slide {
   href: string;
   /** Sets the origin filter on the tea grid before jumping to it. */
   origin?: string | null;
-  /** Sets a filter on the tea grid ("rare" shows only rare teas). */
-  filter?: "rare" | null;
+  /** Sets a filter on the tea grid ("rare" shows only rare teas, "use:g:women" a traditional use). */
+  filter?: string | null;
   /** Where the photo sits behind the text (CSS object-position). */
   position?: string;
 }
