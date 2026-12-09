@@ -95,7 +95,7 @@ If the idea of a seasonal reset appeals to you, keep it simple:
 3. **Eat well alongside it.** The original spring tonics came with fresh greens and roots back on the table.
 4. **Stop if something doesn't agree with you**, and ask a doctor before starting if you're pregnant, nursing or on medication.
 
-Browse every root, leaf and flower on our shelf in the [tea library](/teas), or let the [mix builder](/mix) pour you something new.
+Browse every root, bark and bush tea brewed for blood wash and cleansing on our [blood wash shelf](/?use=cleanse#shop), or see the whole [tea library](/teas), or let the [mix builder](/mix) pour you something new.
 
 ## Related reading
 

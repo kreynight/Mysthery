@@ -26,7 +26,7 @@ If you only want the highlights, these are the herbs on our shelf most tied to w
 - **Rooibos and honeybush**: South Africa's caffeine-free daily teas.
 - **Lavender**: European and Persian tradition for unwinding at the end of the day.
 
-You can find every one of these in our [tea library](/teas).
+You can find every one of these in our [tea library](/teas?use=women), already sorted to the women's health and wellness teas.
 
 ## Red raspberry leaf tea
 
@@ -108,7 +108,7 @@ You don't need a cabinet full of herbs. Start with one or two plants and drink t
 - **Change of life:** a cup of sage, kept to the amounts above.
 - **Evening:** honeybush with a pinch of lavender.
 
-Want someone else to do the blending? Our [mix builder](/mix) pours a blend from what's on the shelf, and every single herb above can also be bought on its own from the [shop](/#shop).
+Want someone else to do the blending? Our [mix builder](/mix) pours a blend from what's on the shelf, and every single herb above can also be bought on its own from the [shop's women's wellness shelf](/?use=women#shop).
 
 ## A note on "women's teas" and evidence
 

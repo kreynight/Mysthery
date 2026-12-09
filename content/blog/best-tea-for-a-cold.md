@@ -88,7 +88,7 @@ Before it was a cat toy, catnip (*Nepeta cataria*) was a kitchen-garden herb. In
 - **Afternoon comfort with caffeine:** masala chai.
 - **Evening, ready for bed:** catnip with lemon and honey.
 
-You'll find these herbs in the [tea library](/teas), and you can buy any of them as a single pouch from the [shop](/#shop) or let the [mix builder](/mix) pour you a blend.
+You'll find these herbs in the [tea library](/teas?use=cold), and you can buy any of them as a single pouch from the [shop's cold season shelf](/?use=cold#shop) or let the [mix builder](/mix) pour you a blend.
 
 ## When to see a doctor instead
 
