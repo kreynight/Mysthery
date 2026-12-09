@@ -48,7 +48,8 @@ export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
-  if (!post || post.draft) notFound();
+  // Drafts stay hidden on the live site; preview deployments show them for review.
+  if (!post || (post.draft && process.env.VERCEL_ENV !== "preview")) notFound();
 
   const articleLd = {
     "@context": "https://schema.org",
