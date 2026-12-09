@@ -1,8 +1,11 @@
 // Photos used across the shop.
 // Pexels photos: Pexels license, free to use, no attribution required. Source pages are noted beside each.
 // Plant photos in /public/photos: Forest & Kim Starr, Wikimedia Commons, CC BY 3.0 US (credit shown in the footer).
+// A few Pexels originals are PNG files; their image URL ends in .png, not .jpeg.
+const PNG_IDS = new Set([12420814, 31251487]);
 function pexels(id: number, w = 1400) {
-  return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+  const ext = PNG_IDS.has(id) ? "png" : "jpeg";
+  return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.${ext}?auto=compress&cs=tinysrgb&w=${w}`;
 }
 
 export const PHOTOS = {
