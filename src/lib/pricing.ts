@@ -77,6 +77,11 @@ export const MIX_ONLY_GRAMS = 5;
 /** Grams of a mix-only tea in one mix pouch: a small accent, with the other teas making up the rest. */
 export const ACCENT_GRAMS = 2.5;
 
+/** Full-pouch prices set by hand for single teas, by inventory number, in cents. They replace the standard price. */
+export const POUCH_PRICE_BY_INVENTORY: Record<number, number> = {
+  77: 3000, // GABA oolong, his price Dec 9 2026
+};
+
 export interface TeaOffer {
   grams: number;
   price: number;
@@ -101,7 +106,7 @@ export function isLowStock(gramsOnHand: number | null | undefined): boolean {
 }
 
 /** What one pouch of a library tea costs and weighs. Null when there is too little left to sell on its own. */
-export function teaOffer(t: { gramsOnHand: number | null; rare: boolean; premium: boolean }): TeaOffer | null {
+export function teaOffer(t: { gramsOnHand: number | null; rare: boolean; premium: boolean; inventoryNo?: number | null }): TeaOffer | null {
   // At 5 g or less a tea is never sold alone (mix only, see isMixOnly).
   if (t.gramsOnHand != null && t.gramsOnHand <= MIX_ONLY_GRAMS) return null;
   const lowStock = isLowStock(t.gramsOnHand);
@@ -116,9 +121,10 @@ export function teaOffer(t: { gramsOnHand: number | null; rare: boolean; premium
     const price = t.rare ? base + VERY_RARE_TASTING_EXTRA : scaled;
     return { grams, price, premium: t.premium, rare, lowStock, tasting: true };
   }
+  const handPrice = t.inventoryNo != null ? POUCH_PRICE_BY_INVENTORY[t.inventoryNo] : undefined;
   return {
     grams: TEA_POUCH_GRAMS,
-    price: (t.premium ? TEA_PREMIUM_PRICE : TEA_PRICE) + (rare ? RARE_EXTRA : 0),
+    price: handPrice ?? (t.premium ? TEA_PREMIUM_PRICE : TEA_PRICE) + (rare ? RARE_EXTRA : 0),
     premium: t.premium,
     rare,
     lowStock,

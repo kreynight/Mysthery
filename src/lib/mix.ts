@@ -235,6 +235,7 @@ export function toPublicTea(ing: RawIngredient & { id: string; inventoryNo: numb
       gramsOnHand: ing.gramsOnHand ?? null,
       rare: !!ing.rare,
       premium: isPremiumOrigin(ing.culturalRoots),
+      inventoryNo: ing.inventoryNo,
     }),
   };
 }
