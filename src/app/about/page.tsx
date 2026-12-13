@@ -21,7 +21,14 @@ export default function AboutPage() {
           </p>
           <p>
             This is a one-person project, built with care. If you have questions, reach out
-            anytime.
+            anytime at{" "}
+            <a
+              href="mailto:mystherietea@gmail.com"
+              className="text-[#2b3a28] font-medium underline underline-offset-2 hover:text-[#7a5a3c] break-all"
+            >
+              mystherietea@gmail.com
+            </a>
+            .
           </p>
         </div>
       </section>
